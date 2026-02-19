@@ -1,0 +1,27 @@
+package com.koerber.inventory.api;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+class InventoryControllerIT {
+
+  @Autowired MockMvc mvc;
+
+  @Test
+  void getInventorySortedByExpiry() throws Exception {
+    mvc.perform(get("/inventory/1005"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.productId").value(1005))
+        .andExpect(jsonPath("$.batches[0].expiryDate").value("2026-03-31"))
+        .andExpect(jsonPath("$.batches[1].expiryDate").value("2026-04-24"))
+        .andExpect(jsonPath("$.batches[2].expiryDate").value("2026-05-30"));
+  }
+}
